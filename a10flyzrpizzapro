@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A10Flyzr Pizza Dough Studio</title>
+    <style>
+        :root {
+            --primary: #d32f2f;
+            --primary-hover: #b71c1c;
+            --bg-main: #f4f6f8;
+            --bg-card: #ffffff;
+            --text-main: #212529;
+            --text-muted: #6c757d;
+            --border: #e2e8f0;
+            --accent: #f8fafc;
+        }
+
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            max-width: 900px; 
+            margin: 0 auto; 
+            padding: 40px 20px; 
+            background: var(--bg-main); 
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 { 
+            color: var(--primary); 
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1.2fr 0.8fr;
+            }
+        }
+
+        .section { 
+            background: var(--bg-card); 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+            border: 1px solid var(--border);
+        }
+
+        h2 { 
+            color: var(--text-main); 
+            font-size: 1.4rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        label {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        input, select { 
+            padding: 8px 12px; 
+            font-size: 15px; 
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            width: 100px;
+            text-align: right;
+            background-color: var(--accent);
+            transition: border-color 0.2s;
+        }
+
+        select {
+            width: 100%;
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: #fff;
+        }
+
+        button { 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            cursor: pointer; 
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 6px;
+            width: 100%;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button:hover { background: var(--primary-hover); }
+        button:active { transform: scale(0.99); }
+
+        .recipe { 
+            white-space: pre-wrap; 
+            background: var(--accent); 
+            padding: 20px; 
+            border-radius: 8px; 
+            border: 1px solid var(--border);
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        .recipe h3 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        li {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .footer { 
+            text-align: center; 
+            margin-top: 50px; 
+            font-size: 0.85rem;
+            color: var(--text-muted); 
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🍕 A10Flyzr Pizza Dough Studio</h1>
+        <p class="subtitle">Precision scaling and formulas optimized for high-heat artisanal ovens.</p>
+    </header>
+
+    <div class="grid-container">
+        <!-- Left Side: Interactive Tools -->
+        <div>
+            <div class="section">
+                <h2>Dough Calculator</h2>
+                <div class="form-group">
+                    <label for="numBalls">Number of dough balls</label>
+                    <input type="number" id="numBalls" value="4" min="1">
+                </div>
+                <div class="form-group">
+                    <label for="ballWeight">Target weight per ball (g)</label>
+                    <input type="number" id="ballWeight" value="250" min="100">
+                </div>
+                <div class="form-group">
+                    <label for="hydration">Hydration % (Water/Flour)</label>
+                    <input type="number" id="hydration" value="62" min="50" max="75">
+                </div>
+                <div class="form-group">
+                    <label for="saltPct">Salt %</label>
+                    <input type="number" id="saltPct" value="3" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label for="yeastPct">Instant Yeast %</label>
+                    <input type="number" id="yeastPct" value="0.2" step="0.01">
+                </div>
+                <button onclick="calculateDough()">Calculate Formulation</button>
+                <div id="calcResult" class="recipe"></div>
+            </div>
+        </div>
+
+        <!-- Right Side: Master Recipes & Tips -->
+        <div>
+            <div class="section">
+                <h2>Master Profiles</h2>
+                <select id="recipeSelect" onchange="loadRecipe()">
+                    <option value="classic">Classic Neapolitan (Ooni-Style)</option>
+                    <option value="medium">Medium Ferment (Tom Voyage Style)</option>
+                    <option value="quick">Quick Same-Day</option>
+                    <option value="ny">NY-Style-ish</option>
+                    <option value="bar">Chris Scott's Bar Pie (Thin & Crispy)</option>
+                </select>
+                <div id="recipeDisplay" class="recipe"></div>
+            </div>
+
+            <div class="section" style="margin-top: 24px;">
+                <h2>Pro Baking Metrics</h2>
+                <ul>
+                    <li><strong>Thermal Deck:</strong> Target an 800°F–950°F stone temp for Neapolitan styles to lock in a 60–90 second bake window.</li>
+                    <li><strong>Flour Choice:</strong> Prioritize high-protein Bread Flour or Italian Tipo 00 for optimal gluten matrix development.</li>
+                    <li><strong>Elasticity:</strong> Always let chilled dough boxes rest at room temperature for 2 hours before stretching.</li>
+                    <li><strong>Launch Protocol:</strong> Dust your peel lightly with semolina. Keep your toppings balanced to avoid heavy centers.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <p class="footer">App designed by C.Scott &bull; Built with precision algorithmic math.</p>
+
+    <script>
+        function calculateDough() {
+            const num = parseFloat(document.getElementById('numBalls').value) || 1;
+            const ballG = parseFloat(document.getElementById('ballWeight').value) || 250;
+            const totalDough = num * ballG;
+            const hyd = parseFloat(document.getElementById('hydration').value) / 100 || 0.62;
+            const saltP = parseFloat(document.getElementById('saltPct').value) / 100 || 0.03;
+            const yeastP = parseFloat(document.getElementById('yeastPct').value) / 100 || 0.002;
+
+            const flour = Math.round(totalDough / (1 + hyd + saltP + yeastP));
+            const water = Math.round(flour * hyd);
+            const salt = Math.round(flour * saltP);
+            const yeast = (flour * yeastP).toFixed(2);
+
+            document.getElementById('calcResult').innerHTML = `
+                <div style="font-size: 1.1rem; margin-bottom: 12px; color: #212529;"><strong>Total Yield: ${totalDough}g</strong></div>
+                <div style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px;">
+                    Formulation breakdown for ${num} x ${ballG}g portions:
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 6px;"><span>Flour:</span> <strong>${flour}g</strong></div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 6px;"><span>Water:</span> <strong>${water}g</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">(${(hyd * 100).toFixed(0)}%)</span></div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 6px;"><span>Salt:</span> <strong>${salt}g</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">(${(saltP * 100).toFixed(1)}%)</span></div>
+                <div style="display: flex; justify-content: space-between;"><span>Instant Yeast:</span> <strong>${yeast}g</strong> <span style="color: var(--text-muted); font-size: 0.85rem;">(${(yeastP * 100).toFixed(2)}%)</span></div>
+            `;
+        }
+
+        const recipes = {
